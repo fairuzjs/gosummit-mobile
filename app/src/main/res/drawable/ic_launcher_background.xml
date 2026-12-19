@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Deep Alpine Navy Backdrop -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="108"
+                android:endY="108"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item
+                    android:color="#FF111F42"
+                    android:offset="0.0" />
+                <item
+                    android:color="#FF080E1E"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Atmospheric Summit Halo -->
+    <path android:pathData="M54,48 m-54,0 a54,54 0 1,0 108,0 a54,54 0 1,0 -108,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="54"
+                android:centerY="46"
+                android:gradientRadius="52"
+                android:type="radial">
+                <item
+                    android:color="#522563EB"
+                    android:offset="0.0" />
+                <item
+                    android:color="#2460A5FA"
+                    android:offset="0.45" />
+                <item
+                    android:color="#00080E1E"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Distant Ambient Mountain Ridge Bleed -->
+    <path
+        android:fillColor="#401E3A8A"
+        android:pathData="M0,78 L22,60 L40,72 L66,52 L88,68 L108,58 L108,108 L0,108 Z" />
+    <path
+        android:fillColor="#700B152C"
+        android:pathData="M0,88 L28,72 L52,82 L78,68 L108,82 L108,108 L0,108 Z" />
+</vector>

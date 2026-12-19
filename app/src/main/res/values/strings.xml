@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">GoSummit</string>
+    <string name="widget_summit_ticket_label">Timeline Tiket Pendakian</string>
+    <string name="widget_summit_ticket_description">Pantau hitung mundur H- pendakian dan buka E-Tiket QR Code langsung dari layar utama.</string>
+</resources>

@@ -1,0 +1,43 @@
+Tentang dokumen ini
+
+Ini adalah draf Kebijakan Privasi berdasarkan fitur GoSummit versi demo. Identitas pengelola data, kontak privasi, lokasi penyimpanan yang dipilih, dan masa retensi belum ditetapkan. Dokumen ini perlu dilengkapi sebelum rilis publik. Gunakan data uji selama mencoba versi demo.
+
+1. Data yang diproses
+
+Pendaftaran menggunakan nama, email, dan kata sandi. Firebase Authentication menangani autentikasi; profil aplikasi menyimpan nama, email, dan informasi akun. Profil dapat berisi nomor telepon, bio, foto, serta tautan media sosial yang Anda masukkan.
+
+Pemesanan dapat memuat nama pendaki, nomor identitas, telepon, email, anggota rombongan, kontak darurat, gunung, jadwal, jumlah tiket, dan status pemesanan. Fitur pendaki tersimpan menyimpan data rombongan yang Anda pilih untuk digunakan kembali. Ulasan dapat memuat nama, foto, rating, cerita, dan informasi pendakian.
+
+Pembayaran demo menyimpan jumlah dan status simulasi. Aplikasi belum menyediakan pemrosesan kartu pembayaran atau transfer uang nyata.
+
+2. Tujuan penggunaan
+
+Data digunakan untuk membuat dan mengakses akun, menampilkan profil, mengisi pemesanan, mengelola kuota serta tiket, menampilkan riwayat, dan menerbitkan ulasan. Foto yang dipilih digunakan untuk fitur unggahan terkait. Aplikasi tidak meminta izin lokasi perangkat pada versi ini.
+
+3. Penyedia layanan
+
+GoSummit menggunakan Firebase Authentication untuk akun, Cloud Firestore untuk data aplikasi, Cloudinary untuk unggahan gambar, dan Firebase Storage sebagai alternatif unggahan foto profil. Data dikirim kepada penyedia terkait ketika fitur tersebut digunakan. Penyedia dapat memproses data teknis untuk menjalankan layanannya. Wilayah penyimpanan dan pemrosesan bergantung pada konfigurasi serta ketentuan penyedia dan dapat berada di luar Indonesia.
+
+Informasi penyedia:
+https://firebase.google.com/support/privacy
+https://cloudinary.com/privacy
+
+4. Data yang dapat terlihat
+
+Admin aplikasi mengelola informasi operasional, termasuk booking. Ulasan, nama penulis, serta foto yang terkait dapat terlihat pada halaman komunitas. Gambar yang diunggah menggunakan tautan layanan hosting dapat diakses oleh pihak yang memiliki tautannya. Jangan mengunggah foto dokumen identitas atau gambar sensitif.
+
+5. Penyimpanan dan penghapusan
+
+Sebagian data disimpan pada layanan cloud dan sebagian dapat tersimpan sementara di perangkat untuk mendukung aplikasi. Logout tidak menghapus akun atau data cloud. Versi ini belum menyediakan fitur penghapusan akun mandiri, dan masa penyimpanan data belum ditetapkan dalam draf ini.
+
+6. Pilihan pengguna
+
+Anda dapat memperbarui informasi profil melalui aplikasi dan memilih untuk tidak mengisi data profil opsional atau mengunggah foto. Gunakan fitur hanya setelah memahami data yang diminta. Sebelum memasukkan informasi rombongan atau kontak darurat, pastikan orang yang bersangkutan mengetahui penggunaannya.
+
+7. Permintaan dan kontak privasi
+
+Kontak privasi resmi belum ditetapkan. Selama uji coba terbatas, sampaikan permintaan akses, koreksi, atau penghapusan data kepada pihak yang memberikan aplikasi. Pengelola perlu menetapkan identitas dan kontak yang dapat dihubungi, prosedur permintaan data, masa retensi, serta penanganan insiden sebelum rilis publik. Draf ini tidak menyatakan bahwa proses-proses tersebut sudah tersedia.
+
+8. Pembaruan
+
+Kebijakan ini perlu diperbarui saat fitur, penyedia, atau cara penggunaan data berubah. Tanggal dan versi dokumen ditampilkan di bagian atas agar perubahan dapat dikenali.

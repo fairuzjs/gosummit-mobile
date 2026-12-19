@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "895979088589",
+    "project_id": "gosummit-2d34b",
+    "storage_bucket": "gosummit-2d34b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:895979088589:android:a387ad85f54113d0e4d784",
+        "android_client_info": {
+          "package_name": "com.example.gosummit"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7bmyivif_Cbu-QxJ3c4atcteDpF405qQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

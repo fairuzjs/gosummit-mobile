@@ -1,0 +1,239 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isNotRestricted(data) {
+      return !(data.get('accountStatus', 'active') in ['banned', 'deleted']) &&
+             !(data.get('isBanned', false) == true) &&
+             !(data.get('banned', false) == true) &&
+             !(data.get('isDeleted', false) == true) &&
+             !(data.get('deleted', false) == true);
+    }
+
+    // Active authenticated account check:
+    // Blocks any user whose accountStatus is 'banned' / 'deleted' (or legacy boolean flags)
+    // across all operational writes while still allowing profile status inspection to render the block screen.
+    function isActiveAccount() {
+      return isAuthenticated() && (
+        !exists(/databases/$(database)/documents/users/$(request.auth.uid)) ||
+        isNotRestricted(userDoc().data)
+      );
+    }
+
+    function isAdmin() {
+      return isActiveAccount() && (
+        request.auth.token.admin == true ||
+        request.auth.token.role == 'admin' ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         userDoc().data.get('role', 'user') == 'admin')
+      );
+    }
+
+    function isBasecampManager() {
+      return isActiveAccount() && (
+        request.auth.token.role == 'basecamp_manager' ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         userDoc().data.get('role', 'user') == 'basecamp_manager')
+      );
+    }
+
+    function managesMountain(mountainId) {
+      return isBasecampManager() &&
+        mountainId is string &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        (mountainId in userDoc().data.get('managedMountainIds', []));
+    }
+
+    // Mountains Collection
+    match /mountains/{mountainId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Schedules Collection (Jadwal & Kuota Pendakian)
+    match /schedules/{scheduleId} {
+      allow read: if true;
+      allow create: if isAdmin() || (
+        managesMountain(request.resource.data.mountainId) &&
+        !(request.resource.data.get('isDeleted', false) == true)
+      );
+      allow delete: if isAdmin();
+      allow update: if isAdmin() || (
+        managesMountain(resource.data.mountainId) &&
+        request.resource.data.mountainId == resource.data.mountainId &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'mountainId', 'isDeleted', 'deleted', 'deletedAt', 'deletedBy', 'deletionReason'
+        ])
+      ) || (
+        isActiveAccount() &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'capacity', 'price', 'mountainId', 'startDate', 'endDate',
+          'isDeleted', 'deleted', 'deletedAt', 'deletedBy', 'deletionReason'
+        ])
+      );
+    }
+
+    // Bookings Collection (Pemesanan tiket pendaki)
+    match /bookings/{bookingId} {
+      allow read: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        isAdmin() ||
+        managesMountain(resource.data.mountainId)
+      );
+      allow create: if isActiveAccount() && (request.resource.data.userId == request.auth.uid || isAdmin());
+      allow update: if isAdmin() || (
+        managesMountain(resource.data.mountainId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'bookingStatus', 'checkInStatus', 'checkedInAt', 'checkedInBy',
+          'checkedOutAt', 'checkedOutBy', 'cancellationReason', 'cancelledAt',
+          'completedAt', 'updatedAt'
+        ])
+      ) || (
+        isActiveAccount() &&
+        resource.data.userId == request.auth.uid &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'isDeleted', 'deleted', 'deletedAt', 'deletedBy', 'deletionReason',
+          'userId', 'mountainId', 'scheduleId', 'totalAmount', 'priceSnapshot',
+          'checkInStatus', 'checkedInAt', 'checkedInBy', 'checkedOutAt', 'checkedOutBy'
+        ])
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Tickets Collection (Tiket pendakian aktif/terbit)
+    match /tickets/{ticketId} {
+      allow read: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        isAdmin() ||
+        managesMountain(resource.data.mountainId)
+      );
+      allow create: if isActiveAccount() && (
+        request.resource.data.userId == request.auth.uid ||
+        isAdmin() ||
+        managesMountain(request.resource.data.mountainId)
+      );
+      allow update: if isAdmin() || (
+        managesMountain(resource.data.mountainId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'ticketStatus', 'checkedInAt', 'checkedInBy', 'checkedInByName',
+          'verifiedPaxCount', 'checkedOutAt', 'checkedOutBy', 'checkedOutByName',
+          'updatedAt'
+        ])
+      ) || (
+        isActiveAccount() &&
+        resource.data.userId == request.auth.uid &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'isDeleted', 'deleted', 'deletedAt', 'deletedBy', 'deletionReason',
+          'userId', 'bookingId', 'mountainId',
+          'checkedInAt', 'checkedInBy', 'checkedInByName', 'verifiedPaxCount',
+          'checkedOutAt', 'checkedOutBy', 'checkedOutByName'
+        ])
+      );
+      allow delete: if isAdmin();
+    }
+
+    // Payments Collection (Transaksi pembayaran)
+    match /payments/{paymentId} {
+      allow read: if isAuthenticated() && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if isActiveAccount() && (request.resource.data.userId == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    // User Profiles Collection
+    // Security guarantees:
+    // - Regular users can NEVER self-promote `role` to admin or clear ban/delete status.
+    // - Banned/deleted users can read their own document so the client enforces lock-out immediately.
+    // - Admins cannot ban, demote, or delete their own account.
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+
+      allow create: if isAdmin() || (
+        isAuthenticated() &&
+        request.auth.uid == userId &&
+        request.resource.data.get('role', 'user') == 'user' &&
+        request.resource.data.get('managedMountainIds', []).size() == 0 &&
+        request.resource.data.get('accountStatus', 'active') == 'active' &&
+        !(request.resource.data.get('isBanned', false) == true) &&
+        !(request.resource.data.get('banned', false) == true) &&
+        !(request.resource.data.get('isDeleted', false) == true) &&
+        !(request.resource.data.get('deleted', false) == true)
+      );
+
+      allow update: if (
+        isAdmin() && !(
+          userId == request.auth.uid && (
+            request.resource.data.get('accountStatus', 'active') != 'active' ||
+            request.resource.data.get('isBanned', false) == true ||
+            request.resource.data.get('banned', false) == true ||
+            request.resource.data.get('isDeleted', false) == true ||
+            request.resource.data.get('deleted', false) == true ||
+            request.resource.data.get('role', 'admin') != 'admin'
+          )
+        )
+      ) || (
+        isActiveAccount() &&
+        request.auth.uid == userId &&
+        !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'role', 'managedMountainIds', 'uid', 'accountStatus',
+          'isBanned', 'banned', 'banReason', 'bannedAt', 'bannedBy',
+          'isDeleted', 'deleted', 'deletedAt', 'deletedBy', 'deletionReason'
+        ])
+      );
+
+      allow delete: if isAdmin() && userId != request.auth.uid;
+    }
+
+    // Reviews Collection (Ulasan & Rating Komunitas Pendaki)
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isActiveAccount() && (request.resource.data.userId == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    // Notifications Collection (Siaran Admin & Notifikasi Pendaki)
+    match /notifications/{notificationId} {
+      allow read: if true;
+      allow create: if isAdmin() || (
+        isBasecampManager() &&
+        request.resource.data.get('type', '') == 'ticket' &&
+        request.resource.data.get('targetType', '') == 'user'
+      );
+      allow delete: if isAdmin();
+      allow update: if isAdmin() || (
+        isActiveAccount() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'readByUserIds', 'deletedByUserIds'
+        ])
+      );
+    }
+
+    // Settings Collection (Pengaturan Otomatisasi Notifikasi)
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Immutable Admin & Basecamp Operational Audit Logs Collection
+    match /admin_audit_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if (isAdmin() || isBasecampManager()) &&
+        request.resource.data.actorUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Default deny for all other collections (Least Privilege)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

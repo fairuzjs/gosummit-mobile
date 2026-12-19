@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="splash_bg">#060B16</color>
+
+    <!-- Widget Light Theme Colors (Alpine Daylight) -->
+    <color name="widget_card_bg">#FFFFFFFF</color>
+    <color name="widget_card_border">#FFDCE5F2</color>
+    <color name="widget_header_bg">#FF1D4ED8</color>
+    <color name="widget_text_primary">#FF0F172A</color>
+    <color name="widget_text_secondary">#FF475569</color>
+    <color name="widget_text_muted">#FF64748B</color>
+    <color name="widget_code_bg">#FFEEF3FA</color>
+    <color name="widget_code_text">#FF1E3A8A</color>
+    <color name="widget_badge_green_bg">#FFECFDF5</color>
+    <color name="widget_badge_green_border">#FFA7F3D0</color>
+    <color name="widget_badge_green_text">#FF047857</color>
+    <color name="widget_countdown_container_bg">#FFF1F5FA</color>
+    <color name="widget_countdown_container_border">#FFDCE5F2</color>
+    <color name="widget_countdown_box_bg">#FFFFFFFF</color>
+    <color name="widget_countdown_box_border">#FFDCE5F2</color>
+    <color name="widget_icon_box_bg">#FFEEF3FA</color>
+    <color name="widget_accent_blue">#FF1D4ED8</color>
+    <color name="widget_cta_green">#FF059669</color>
+    <color name="widget_cta_blue">#FF2563EB</color>
+</resources>

@@ -1,0 +1,35 @@
+Tentang dokumen ini
+
+Dokumen ini merupakan draf Syarat Penggunaan untuk GoSummit versi demo. Identitas pengelola, kontak layanan, serta ketentuan operasional perlu dilengkapi sebelum aplikasi digunakan sebagai layanan publik.
+
+1. Layanan GoSummit
+
+GoSummit menyediakan informasi gunung, jadwal, simulasi pemesanan pendakian, tiket digital, kalkulator biaya, dan ulasan. Sebagian informasi dapat berupa data contoh. Pastikan informasi jalur, jadwal, harga, dan perizinan melalui pengelola kawasan sebelum merencanakan pendakian nyata.
+
+2. Akun dan data pengguna
+
+Gunakan email yang dapat Anda akses dan jaga kerahasiaan kata sandi. Masukkan data yang benar untuk penggunaan layanan yang sesungguhnya. Untuk pengujian versi demo, gunakan data uji dan hindari memasukkan NIK atau informasi sensitif yang sebenarnya. Jangan menggunakan identitas orang lain tanpa izin.
+
+3. Pemesanan dan pembayaran demo
+
+Pembayaran pada versi ini adalah simulasi dan tidak memproses transfer uang. Status pembayaran berhasil dan tiket QR yang diterbitkan merupakan hasil simulasi; keduanya bukan bukti pembayaran nyata atau izin resmi memasuki kawasan pendakian. Jangan melakukan transfer uang berdasarkan tampilan demo.
+
+4. Pembatalan dan kuota
+
+Aplikasi menampilkan status booking dan menyediakan pembatalan sesuai kondisi pemesanan. Batas pembayaran yang tampil tidak menjamin kuota otomatis dilepas pada versi demo. Pembatalan simulasi tidak menimbulkan pengembalian dana karena tidak ada pembayaran nyata. Ketentuan pembayaran dan pengembalian dana untuk layanan publik belum ditetapkan.
+
+5. Keselamatan dan estimasi biaya
+
+Informasi keselamatan dan hasil kalkulator adalah bahan perencanaan, bukan jaminan kondisi lapangan atau biaya akhir. Periksa cuaca, status kawasan, kesiapan fisik, perlengkapan, dan arahan petugas sebelum mendaki. Patuhi peraturan kawasan dan jaga kelestarian lingkungan.
+
+6. Foto, ulasan, dan data rombongan
+
+Unggah hanya konten yang Anda miliki atau berhak gunakan. Pastikan anggota rombongan dan kontak darurat mengetahui serta mengizinkan Anda memasukkan data mereka. Jangan mengunggah dokumen identitas, konten melanggar hukum, atau informasi pribadi orang lain tanpa izin. Ulasan dapat ditampilkan pada bagian komunitas.
+
+7. Penggunaan yang diperbolehkan
+
+Jangan mencoba mengakses akun orang lain, memanipulasi kuota, status pembayaran atau tiket, mengganggu layanan, maupun menyalahgunakan fitur unggahan. Gunakan fitur sesuai tujuan aplikasi.
+
+8. Perubahan dan kontak
+
+Fitur dan dokumen dapat diperbarui selama pengembangan. Identitas pengelola dan kanal dukungan resmi belum ditetapkan dalam draf ini. Untuk penggunaan demo terbatas, hubungi pihak yang memberikan aplikasi kepada Anda. Versi publik memerlukan informasi pengelola dan kanal pengaduan yang jelas.

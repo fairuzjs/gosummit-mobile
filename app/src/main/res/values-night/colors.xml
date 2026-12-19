@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Widget Dark Theme Colors (Alpine Blue Navy) -->
+    <color name="widget_card_bg">#FF111A2E</color>
+    <color name="widget_card_border">#FF22304D</color>
+    <color name="widget_header_bg">#FF1D4ED8</color>
+    <color name="widget_text_primary">#FFF8FAFC</color>
+    <color name="widget_text_secondary">#FF94A3B8</color>
+    <color name="widget_text_muted">#FF64748B</color>
+    <color name="widget_code_bg">#FF16213A</color>
+    <color name="widget_code_text">#FFE2E8F0</color>
+    <color name="widget_badge_green_bg">#FF0D332B</color>
+    <color name="widget_badge_green_border">#FF10B981</color>
+    <color name="widget_badge_green_text">#FF34D399</color>
+    <color name="widget_countdown_container_bg">#FF0B1222</color>
+    <color name="widget_countdown_container_border">#FF22304D</color>
+    <color name="widget_countdown_box_bg">#FF16213A</color>
+    <color name="widget_countdown_box_border">#FF263554</color>
+    <color name="widget_icon_box_bg">#FF16213A</color>
+    <color name="widget_accent_blue">#FF60A5FA</color>
+    <color name="widget_cta_green">#FF059669</color>
+    <color name="widget_cta_blue">#FF2563EB</color>
+</resources>
